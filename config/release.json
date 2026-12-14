@@ -1,0 +1,12 @@
+{
+  "threshold": 0.8,
+  "assets": [
+    {"name":"tool-1.0.whl","signed":false,"provenance":false},
+    {"name":"tool-1.0.tar.gz","signed":true,"provenance":false},
+    {"name":"checksums.txt","signed":false,"provenance":false}
+  ],
+  "signatures": [
+    {"asset":"tool-1.0.tar.gz"},
+    {"asset":"ghost.sig"}
+  ]
+}
