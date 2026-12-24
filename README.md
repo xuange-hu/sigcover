@@ -6,20 +6,26 @@
 
 ```bash
 cd sigcover
-python -m pip install -e .
+python -m pip install "sigcover @ git+https://github.com/xuange-hu/sigcover@v1"
 python -m sigcover --release config/release.json
 python -m sigcover --release config/release.json --format json
 python -m sigcover --release config/release.json --fail-on critical
 ```
 
-第一条命令节选输出：
+第一条命令输出：
 
 ```text
 sigcover report
   scanned   : 3
-  findings  : 3
-  [critical  ] SC001 release.json:1 unsigned executable asset
+  findings  : 4
+  [critical] SC001 release.json:1 unsigned executable asset
              evidence: asset=tool-1.0.whl signed=false
+  [high    ] SC002 release.json:2 signature without provenance
+             evidence: asset=tool-1.0.tar.gz provenance=false
+  [medium  ] SC003 release.json:1 coverage below declared threshold
+             evidence: coverage=0.33 threshold=0.80
+  [medium  ] SC004 release.json:1 orphan signature record
+             evidence: signature asset=ghost.sig
 ```
 
 ## 规则表
